@@ -138,7 +138,6 @@ func (s *permissionService) GetUserPermissionCodes(user *models.User) []string {
 		Where("t_user_role.user_id = ?", user.Id).
 		Where("t_role.status = ?", constants.StatusOk).
 		Where("t_permission.status = ?", constants.StatusOk).
-		Order("t_permission.sort_no asc, t_permission.id desc").
 		Pluck("t_permission.code", &codes).Error
 	if err != nil {
 		return nil
