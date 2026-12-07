@@ -44,3 +44,8 @@ func getLocalizedText(text dto.LocalizedText) string {
 	}
 	return ""
 }
+
+// BuildHideContent renders reply-visible content with the same XSS filtering as the topic body.
+func BuildHideContent(content string) string {
+	return handleHtmlContent(markdown.ToHTML(content))
+}
