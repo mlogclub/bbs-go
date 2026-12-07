@@ -9,7 +9,6 @@ import (
 	"bbs-go/internal/pkg/errs"
 	"bbs-go/internal/pkg/idcodec"
 	"bbs-go/internal/pkg/locales"
-	"bbs-go/internal/pkg/markdown"
 	"bbs-go/internal/spam"
 	"strconv"
 	"strings"
@@ -489,7 +488,7 @@ func TopicHideContent(ctx *gin.Context) {
 		if user := common.GetCurrentUser(ctx); user != nil {
 			if user.Id == topic.UserId || services.CommentService.IsCommented(user.Id, constants.EntityTopic, topic.Id) {
 				show = true
-				hideContent = markdown.ToHTML(topic.HideContent)
+				hideContent = render.BuildHideContent(topic.HideContent)
 			}
 		}
 	}
