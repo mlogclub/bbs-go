@@ -1,6 +1,7 @@
 package captcha
 
 import (
+	"sync"
 	"time"
 
 	"github.com/goburrow/cache"
@@ -8,16 +9,21 @@ import (
 )
 
 var captchaCache cache.Cache
+var consumeMu sync.Mutex
 
 func init() {
 	captchaCache = cache.New(
 		cache.WithMaximumSize(1000),
-		cache.WithExpireAfterAccess(10*time.Minute),
+		cache.WithExpireAfterWrite(10*time.Minute),
 	)
 }
 
-func Get(captchaId string) *rotate.Block {
+// consume 在校验前取出并作废，保证并发请求中也只有一次尝试机会。
+func consume(captchaId string) *rotate.Block {
+	consumeMu.Lock()
+	defer consumeMu.Unlock()
 	if v, ok := captchaCache.GetIfPresent(captchaId); ok {
+		captchaCache.Invalidate(captchaId)
 		return v.(*rotate.Block)
 	}
 	return nil
