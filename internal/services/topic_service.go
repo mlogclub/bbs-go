@@ -82,6 +82,23 @@ func (s *topicService) UpdateColumn(id int64, name string, value interface{}) er
 	return nil
 }
 
+// settleBounty 必须在同一事务更新帖子行后调用，使并发发奖和退款按帖子串行。
+// 只检查入账流水，排除发帖时的扣款，并兼容升级前已结算的悬赏。
+func settleBounty(ctx *sqls.TxContext, topic *models.Topic, recipient int64, source, description string) (int, error) {
+	id := strconv.FormatInt(topic.Id, 10)
+	var count int64
+	if err := ctx.Tx.Model(&models.UserScoreLog{}).
+		Where("source_id = ? AND source_type IN ? AND type = ?", id,
+			[]string{constants.SourceTypeQaBounty, constants.SourceTypeQaBountyRefund}, constants.ScoreTypeIncr).
+		Count(&count).Error; err != nil || count > 0 {
+		return 0, err
+	}
+	if err := UserService.AddScoreTx(ctx, recipient, topic.BountyScore, source, id, description); err != nil {
+		return 0, err
+	}
+	return topic.BountyScore, nil
+}
+
 // Delete 删除
 func (s *topicService) Delete(topicId, deleteUserId int64, r *http.Request) error {
 	topic := s.Get(topicId)
@@ -89,15 +106,15 @@ func (s *topicService) Delete(topicId, deleteUserId int64, r *http.Request) erro
 		return nil
 	}
 	err := sqls.WithTransaction(func(ctx *sqls.TxContext) error {
-		// 问答帖未采纳答案即被删除时，将悬赏积分退还给发帖人
-		if topic.Type == constants.TopicTypeQA && topic.BountyScore > 0 && topic.AcceptedCommentId == 0 {
-			if err := UserService.AddScoreTx(ctx, topic.UserId, topic.BountyScore, constants.SourceTypeQaBountyRefund,
-				strconv.FormatInt(topic.Id, 10), locales.Get("topic.bounty_refund")); err != nil {
+		result := ctx.Tx.Model(&models.Topic{}).Where("id = ? AND status <> ?", topicId, constants.StatusDeleted).
+			UpdateColumn("status", constants.StatusDeleted)
+		if result.Error != nil || result.RowsAffected == 0 {
+			return result.Error
+		}
+		if topic.Type == constants.TopicTypeQA && topic.BountyScore > 0 {
+			if _, err := settleBounty(ctx, topic, topic.UserId, constants.SourceTypeQaBountyRefund, locales.Get("topic.bounty_refund")); err != nil {
 				return err
 			}
-		}
-		if err := repositories.TopicRepository.UpdateColumn(ctx.Tx, topicId, "status", constants.StatusDeleted); err != nil {
-			return err
 		}
 		// 话题标签软删除
 		if err := TopicTagService.DeleteByTopicId(ctx, topicId); err != nil {
@@ -601,31 +618,41 @@ func (s *topicService) AcceptAnswer(topicId, commentId, userId int64, isAdmin bo
 	}
 
 	now := dates.NowTimestamp()
+	var paid int
+	var changed bool
 	if err := sqls.WithTransaction(func(ctx *sqls.TxContext) error {
-		if err := repositories.TopicRepository.Updates(ctx.Tx, topic.Id, map[string]interface{}{
-			"accepted_comment_id": comment.Id,
-			"qa_status":           constants.QaStatusSolved,
-			"solved_at":           now,
-		}); err != nil {
-			return err
+		result := ctx.Tx.Model(&models.Topic{}).
+			Where("id = ? AND status = ? AND accepted_comment_id <> ?", topic.Id, constants.StatusOk, comment.Id).
+			Updates(map[string]interface{}{
+				"accepted_comment_id": comment.Id,
+				"qa_status":           constants.QaStatusSolved,
+				"solved_at":           now,
+			})
+		if result.Error != nil || result.RowsAffected == 0 {
+			return result.Error
 		}
+		changed = true
 		if topic.BountyScore > 0 && comment.UserId != topic.UserId {
-			if err := UserService.AddScoreTx(ctx, comment.UserId, topic.BountyScore, constants.SourceTypeQaBounty, strconv.FormatInt(topic.Id, 10), locales.Get("topic.bounty_reward")); err != nil {
-				return err
-			}
+			var err error
+			paid, err = settleBounty(ctx, topic, comment.UserId, constants.SourceTypeQaBounty, locales.Get("topic.bounty_reward"))
+			return err
 		}
 		return nil
 	}); err != nil {
 		return err
 	}
+	if !changed {
+		return nil
+	}
 
 	search.UpdateTopicIndex(s.Get(topic.Id))
 
 	event.Send(event.QaAnswerAcceptedEvent{
-		UserId:     comment.UserId,
-		TopicId:    topic.Id,
-		CommentId:  comment.Id,
-		CreateTime: now,
+		BountyScore: paid,
+		UserId:      comment.UserId,
+		TopicId:     topic.Id,
+		CommentId:   comment.Id,
+		CreateTime:  now,
 	})
 	return nil
 }
