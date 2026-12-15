@@ -61,7 +61,7 @@ func Generate() (*CaptchaData, error) {
 }
 
 func Verify(captchaId string, captchaCode string) bool {
-	data := Get(captchaId)
+	data := consume(captchaId)
 	if data == nil {
 		return false
 	}

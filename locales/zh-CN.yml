@@ -66,6 +66,7 @@ user:
   password_invalid: "密码过于简单"
   password_too_long: "密码长度不能超过128"
   password_mismatch: "两次输入密码不匹配"
+  login_rate_limited: "登录尝试过于频繁，请稍后重试"
   password_login_failed: "用户名或密码错误"
   url_invalid: "URL格式错误"
   password_reset_title: "重置密码 - %s"

@@ -102,11 +102,19 @@ func LoginSignin(ctx *gin.Context) {
 		}
 	}
 
+	// 先消费验证码，再为密码校验预留名额，避免并发请求绕过失败次数限制。
+	success, ok := passwordAttempts.reserve(req.Username, ctx.RemoteIP())
+	if !ok {
+		ginx.WriteJSON(ctx, ginx.ErrorMessage(locales.Get("user.login_rate_limited")))
+		return
+	}
 	user, err := services.UserService.SignIn(req.Username, req.Password)
 	if err != nil {
 		ginx.WriteJSON(ctx, err)
 		return
 	}
+
+	success()
 
 	// 站长可以突破密码登录的限制，因为后台只能密码登录
 	if !user.IsOwner() {

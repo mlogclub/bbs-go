@@ -61,6 +61,7 @@ user:
   password_invalid: "Password must be at least 6 characters"
   password_too_long: "Password cannot exceed 128 characters"
   password_mismatch: "Passwords do not match"
+  login_rate_limited: "Too many sign-in attempts. Please try again later."
   password_login_failed: "Incorrect username or password"
   url_invalid: "Invalid URL"
   email_verify_title: "Verify your email - %s"
