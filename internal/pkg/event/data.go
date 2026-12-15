@@ -87,8 +87,9 @@ type BadgeGrantEvent struct {
 }
 
 type QaAnswerAcceptedEvent struct {
-	UserId     int64 `json:"userId"`
-	TopicId    int64 `json:"topicId"`
-	CommentId  int64 `json:"commentId"`
-	CreateTime int64 `json:"createTime"`
+	BountyScore int   `json:"bountyScore"`
+	UserId      int64 `json:"userId"`
+	TopicId     int64 `json:"topicId"`
+	CommentId   int64 `json:"commentId"`
+	CreateTime  int64 `json:"createTime"`
 }

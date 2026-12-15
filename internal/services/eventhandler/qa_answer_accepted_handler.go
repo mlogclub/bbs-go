@@ -15,11 +15,11 @@ func init() {
 
 func handleQaAnswerAcceptedEvent(i interface{}) {
 	e := i.(event.QaAnswerAcceptedEvent)
-	sendQaAnswerAcceptedMsg(e.TopicId, e.UserId)
+	sendQaAnswerAcceptedMsg(e.TopicId, e.UserId, e.BountyScore)
 }
 
 // sendQaAnswerAcceptedMsg 回答被采纳站内通知（通知被采纳者）
-func sendQaAnswerAcceptedMsg(topicId, acceptedUserId int64) {
+func sendQaAnswerAcceptedMsg(topicId, acceptedUserId int64, bountyScore int) {
 	topic := services.TopicService.Get(topicId)
 	if topic == nil || topic.Status != constants.StatusOk {
 		return
@@ -30,7 +30,6 @@ func sendQaAnswerAcceptedMsg(topicId, acceptedUserId int64) {
 	var (
 		from         = topic.UserId
 		to           = acceptedUserId
-		bountyScore  = topic.BountyScore
 		quoteContent = "《" + topic.GetTitle() + "》"
 	)
 	title := locales.Get("message.qa_answer_accepted_msg_title")
