@@ -60,3 +60,12 @@ func TestSMSFailureBudget(t *testing.T) {
 		}
 	}
 }
+
+func TestSMSCodeFormat(t *testing.T) {
+	for range 100 {
+		code, err := generateSMSCode()
+		if err != nil || len(code) != 6 || code < "100000" || code > "999999" {
+			t.Fatalf("unexpected format: %q %v", code, err)
+		}
+	}
+}

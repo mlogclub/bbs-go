@@ -6,15 +6,17 @@ import (
 	"bbs-go/internal/pkg/sms"
 	"bbs-go/internal/repositories"
 	"errors"
-	"gorm.io/gorm"
-	"math/rand"
+
+	"crypto/rand"
+	"math/big"
+	"strconv"
 
 	"bbs-go/internal/pkg/params"
+	"gorm.io/gorm"
 
 	"github.com/mlogclub/simple/common/dates"
 	"github.com/mlogclub/simple/common/strs"
 	"github.com/mlogclub/simple/sqls"
-	"github.com/spf13/cast"
 )
 
 var SmsCodeService = newSmsCodeService()
@@ -79,13 +81,25 @@ type SmsCode struct {
 	Phone string
 }
 
+func generateSMSCode() (string, error) {
+	n, err := rand.Int(rand.Reader, big.NewInt(900000))
+	if err != nil {
+		return "", err
+	}
+	return strconv.Itoa(100000 + int(n.Int64())), nil
+}
+
 func (s *smsCodeService) SendSms(phone string) (string, error) {
 	var (
 		smsId = strs.UUID()
-		code  = cast.ToString(rand.Intn(900000) + 100000)
-		cfg   = SysConfigService.GetLoginConfig().SmsLogin.Aliyun
+
+		cfg = SysConfigService.GetLoginConfig().SmsLogin.Aliyun
 	)
 
+	code, err := generateSMSCode()
+	if err != nil {
+		return "", err
+	}
 	if err := sms.SendSmsCode(cfg, phone, code); err != nil {
 		return "", err
 	}
