@@ -152,6 +152,7 @@ check_in:
   already_checked_in: "你已签到"
 
 sms:
+  rate_limit: "操作过于频繁，请稍后再试"
   code_invalid: "验证码错误"
 
 settings:

@@ -3,17 +3,20 @@ package services
 import (
 	"bbs-go/internal/models"
 	"bbs-go/internal/pkg/locales"
+	"bbs-go/internal/pkg/params"
 	"bbs-go/internal/pkg/sms"
 	"bbs-go/internal/repositories"
-	"errors"
-	"math/rand"
 
-	"bbs-go/internal/pkg/params"
+	"crypto/rand"
+	"errors"
+	"math/big"
+	"strconv"
+	"strings"
 
 	"github.com/mlogclub/simple/common/dates"
 	"github.com/mlogclub/simple/common/strs"
 	"github.com/mlogclub/simple/sqls"
-	"github.com/spf13/cast"
+	"gorm.io/gorm"
 )
 
 var SmsCodeService = newSmsCodeService()
@@ -78,38 +81,70 @@ type SmsCode struct {
 	Phone string
 }
 
-func (s *smsCodeService) SendSms(phone string) (string, error) {
-	var (
-		smsId = strs.UUID()
-		code  = cast.ToString(rand.Intn(900000) + 100000)
-		cfg   = SysConfigService.GetLoginConfig().SmsLogin.Aliyun
-	)
+func generateSMSCode() (string, error) {
+	n, err := rand.Int(rand.Reader, big.NewInt(900000))
+	if err != nil {
+		return "", err
+	}
+	return strconv.Itoa(100000 + int(n.Int64())), nil
+}
 
+func (s *smsCodeService) SendSms(phone string) (string, error) {
+	phone = strings.TrimSpace(phone)
+	if _, busy := pendingSMS.LoadOrStore(phone, true); busy {
+		return "", errors.New(locales.Get("sms.rate_limit"))
+	}
+	defer pendingSMS.Delete(phone)
+	if !allowSMS(phone, true) {
+		return "", errors.New(locales.Get("sms.rate_limit"))
+	}
+	smsId := strs.UUID()
+	cfg := SysConfigService.GetLoginConfig().SmsLogin.Aliyun
+
+	code, err := generateSMSCode()
+	if err != nil {
+		return "", err
+	}
 	if err := sms.SendSmsCode(cfg, phone, code); err != nil {
 		return "", err
 	}
 
-	s.Create(&models.SmsCode{
-		SmsId:      smsId,
-		Phone:      phone,
-		Code:       code,
-		ExpireAt:   dates.NowTimestamp() + 60000,
-		Status:     0,
-		CreateTime: dates.NowTimestamp(),
-	})
+	now := dates.NowTimestamp()
+	if err := saveSMSCode(&models.SmsCode{SmsId: smsId, Phone: phone, Code: code, ExpireAt: now + 60000, CreateTime: now}); err != nil {
+		return "", err
+	}
 	return smsId, nil
 }
 
+func saveSMSCode(code *models.SmsCode) error {
+	return sqls.DB().Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.SmsCode{}).Where("phone = ? AND status = 0", code.Phone).UpdateColumn("status", 1).Error; err != nil {
+			return err
+		}
+		return tx.Create(code).Error
+	})
+}
+
+const maxSMSFailures = 5
+
 func (s *smsCodeService) Verify(smsId, code string) (string, error) {
-	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0", smsId))
-	if smsCode == nil {
-		return "", errors.New(locales.Get("sms.code_invalid"))
+	invalid := func() error { return errors.New(locales.Get("sms.code_invalid")) }
+	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0 and expire_at > ? and failed_attempts < ?", smsId, dates.NowTimestamp(), maxSMSFailures))
+	if smsCode == nil || !allowSMS(smsCode.Phone, false) {
+		return "", invalid()
 	}
+
+	active := sqls.DB().Model(&models.SmsCode{}).
+		Where("id = ? AND status = 0 AND expire_at > ? AND failed_attempts < ?", smsCode.Id, dates.NowTimestamp(), maxSMSFailures)
 	if smsCode.Code != code {
-		return "", errors.New(locales.Get("sms.code_invalid"))
+		if err := active.UpdateColumn("failed_attempts", gorm.Expr("failed_attempts + 1")).Error; err != nil {
+			return "", invalid()
+		}
+		return "", invalid()
 	}
-
-	s.UpdateColumn(smsCode.Id, "status", 1)
-
+	result := active.UpdateColumn("status", 1)
+	if result.Error != nil || result.RowsAffected != 1 {
+		return "", invalid()
+	}
 	return smsCode.Phone, nil
 }

@@ -526,12 +526,13 @@ type EmailLog struct {
 // 短信验证码
 type SmsCode struct {
 	Model
-	SmsId      string `gorm:"size:32;unique" json:"smsId" form:"smsId"`
-	Phone      string `gorm:"size:32" json:"phone" form:"phone"`
-	Code       string `gorm:"size:16" json:"code" form:"code"`
-	ExpireAt   int64  `json:"expireAt" form:"expireAt"`
-	Status     int    `json:"status" form:"status"`
-	CreateTime int64  `json:"createTime" form:"createTime"`
+	FailedAttempts int    `gorm:"not null;default:0" json:"-" form:"-"`
+	SmsId          string `gorm:"size:32;unique" json:"smsId" form:"smsId"`
+	Phone          string `gorm:"size:32;index" json:"phone" form:"phone"`
+	Code           string `gorm:"size:16" json:"code" form:"code"`
+	ExpireAt       int64  `json:"expireAt" form:"expireAt"`
+	Status         int    `json:"status" form:"status"`
+	CreateTime     int64  `json:"createTime" form:"createTime"`
 }
 
 // 签到
