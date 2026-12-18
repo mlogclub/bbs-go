@@ -28,3 +28,20 @@ func TestSMSExpiry(t *testing.T) {
 		}
 	}
 }
+
+func TestSMSConsumeOnce(t *testing.T) {
+	smsFixture(t, 60000)
+	results := make(chan error, 10)
+	for range 10 {
+		go func() { _, err := SmsCodeService.Verify("id", "123456"); results <- err }()
+	}
+	successes := 0
+	for range 10 {
+		if <-results == nil {
+			successes++
+		}
+	}
+	if successes != 1 {
+		t.Fatalf("got %d successful redemptions", successes)
+	}
+}

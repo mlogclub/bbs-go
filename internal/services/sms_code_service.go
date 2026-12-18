@@ -109,7 +109,12 @@ func (s *smsCodeService) Verify(smsId, code string) (string, error) {
 		return "", errors.New(locales.Get("sms.code_invalid"))
 	}
 
-	s.UpdateColumn(smsCode.Id, "status", 1)
+	result := sqls.DB().Model(&models.SmsCode{}).
+		Where("id = ? AND status = 0 AND expire_at > ?", smsCode.Id, dates.NowTimestamp()).
+		UpdateColumn("status", 1)
+	if result.Error != nil || result.RowsAffected != 1 {
+		return "", errors.New(locales.Get("sms.code_invalid"))
+	}
 
 	return smsCode.Phone, nil
 }
