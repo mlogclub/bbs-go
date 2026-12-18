@@ -215,6 +215,11 @@ func LoginLoginSmsCode(ctx *gin.Context) {
 		return
 	}
 
+	if !allowSMSIP(ctx.ClientIP(), true) {
+		ginx.WriteJSON(ctx, ginx.ErrorMessage(locales.Get("sms.rate_limit")))
+		return
+	}
+
 	smsId, err := services.SmsCodeService.SendSms(req.Phone)
 	if err != nil {
 		ginx.WriteJSON(ctx, err)
@@ -238,6 +243,11 @@ func LoginLoginSms(ctx *gin.Context) {
 
 	if !services.SysConfigService.GetLoginConfig().SmsLogin.Enabled {
 		ginx.WriteJSON(ctx, ginx.ErrorMessage(locales.Get("auth.sms_login_disabled")))
+		return
+	}
+
+	if !allowSMSIP(ctx.ClientIP(), false) {
+		ginx.WriteJSON(ctx, ginx.ErrorMessage(locales.Get("sms.rate_limit")))
 		return
 	}
 
