@@ -45,3 +45,18 @@ func TestSMSConsumeOnce(t *testing.T) {
 		t.Fatalf("got %d successful redemptions", successes)
 	}
 }
+
+func TestSMSFailureBudget(t *testing.T) {
+	for _, n := range []int{4, 5, 6} {
+		smsFixture(t, 60000)
+		for range n {
+			if _, err := SmsCodeService.Verify("id", "000000"); err == nil {
+				t.Fatal("accepted wrong code")
+			}
+		}
+		_, err := SmsCodeService.Verify("id", "123456")
+		if (err == nil) != (n < 5) {
+			t.Fatalf("after %d errors: %v", n, err)
+		}
+	}
+}

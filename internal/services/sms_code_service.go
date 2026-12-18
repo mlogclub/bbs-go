@@ -6,6 +6,7 @@ import (
 	"bbs-go/internal/pkg/sms"
 	"bbs-go/internal/repositories"
 	"errors"
+	"gorm.io/gorm"
 	"math/rand"
 
 	"bbs-go/internal/pkg/params"
@@ -100,21 +101,26 @@ func (s *smsCodeService) SendSms(phone string) (string, error) {
 	return smsId, nil
 }
 
+const maxSMSFailures = 5
+
 func (s *smsCodeService) Verify(smsId, code string) (string, error) {
-	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0 and expire_at > ?", smsId, dates.NowTimestamp()))
+	invalid := errors.New(locales.Get("sms.code_invalid"))
+	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0 and expire_at > ? and failed_attempts < ?", smsId, dates.NowTimestamp(), maxSMSFailures))
 	if smsCode == nil {
-		return "", errors.New(locales.Get("sms.code_invalid"))
+		return "", invalid
 	}
+
+	active := sqls.DB().Model(&models.SmsCode{}).
+		Where("id = ? AND status = 0 AND expire_at > ? AND failed_attempts < ?", smsCode.Id, dates.NowTimestamp(), maxSMSFailures)
 	if smsCode.Code != code {
-		return "", errors.New(locales.Get("sms.code_invalid"))
+		if err := active.UpdateColumn("failed_attempts", gorm.Expr("failed_attempts + 1")).Error; err != nil {
+			return "", err
+		}
+		return "", invalid
 	}
-
-	result := sqls.DB().Model(&models.SmsCode{}).
-		Where("id = ? AND status = 0 AND expire_at > ?", smsCode.Id, dates.NowTimestamp()).
-		UpdateColumn("status", 1)
+	result := active.UpdateColumn("status", 1)
 	if result.Error != nil || result.RowsAffected != 1 {
-		return "", errors.New(locales.Get("sms.code_invalid"))
+		return "", invalid
 	}
-
 	return smsCode.Phone, nil
 }
