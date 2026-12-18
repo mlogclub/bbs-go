@@ -3,20 +3,20 @@ package services
 import (
 	"bbs-go/internal/models"
 	"bbs-go/internal/pkg/locales"
+	"bbs-go/internal/pkg/params"
 	"bbs-go/internal/pkg/sms"
 	"bbs-go/internal/repositories"
-	"errors"
 
 	"crypto/rand"
+	"errors"
 	"math/big"
 	"strconv"
-
-	"bbs-go/internal/pkg/params"
-	"gorm.io/gorm"
+	"strings"
 
 	"github.com/mlogclub/simple/common/dates"
 	"github.com/mlogclub/simple/common/strs"
 	"github.com/mlogclub/simple/sqls"
+	"gorm.io/gorm"
 )
 
 var SmsCodeService = newSmsCodeService()
@@ -90,11 +90,16 @@ func generateSMSCode() (string, error) {
 }
 
 func (s *smsCodeService) SendSms(phone string) (string, error) {
-	var (
-		smsId = strs.UUID()
-
-		cfg = SysConfigService.GetLoginConfig().SmsLogin.Aliyun
-	)
+	phone = strings.TrimSpace(phone)
+	if _, busy := pendingSMS.LoadOrStore(phone, true); busy {
+		return "", errors.New(locales.Get("sms.rate_limit"))
+	}
+	defer pendingSMS.Delete(phone)
+	if !allowSMS(phone, true) {
+		return "", errors.New(locales.Get("sms.rate_limit"))
+	}
+	smsId := strs.UUID()
+	cfg := SysConfigService.GetLoginConfig().SmsLogin.Aliyun
 
 	code, err := generateSMSCode()
 	if err != nil {
@@ -123,23 +128,23 @@ func saveSMSCode(code *models.SmsCode) error {
 const maxSMSFailures = 5
 
 func (s *smsCodeService) Verify(smsId, code string) (string, error) {
-	invalid := errors.New(locales.Get("sms.code_invalid"))
+	invalid := func() error { return errors.New(locales.Get("sms.code_invalid")) }
 	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0 and expire_at > ? and failed_attempts < ?", smsId, dates.NowTimestamp(), maxSMSFailures))
-	if smsCode == nil {
-		return "", invalid
+	if smsCode == nil || !allowSMS(smsCode.Phone, false) {
+		return "", invalid()
 	}
 
 	active := sqls.DB().Model(&models.SmsCode{}).
 		Where("id = ? AND status = 0 AND expire_at > ? AND failed_attempts < ?", smsCode.Id, dates.NowTimestamp(), maxSMSFailures)
 	if smsCode.Code != code {
 		if err := active.UpdateColumn("failed_attempts", gorm.Expr("failed_attempts + 1")).Error; err != nil {
-			return "", err
+			return "", invalid()
 		}
-		return "", invalid
+		return "", invalid()
 	}
 	result := active.UpdateColumn("status", 1)
 	if result.Error != nil || result.RowsAffected != 1 {
-		return "", invalid
+		return "", invalid()
 	}
 	return smsCode.Phone, nil
 }

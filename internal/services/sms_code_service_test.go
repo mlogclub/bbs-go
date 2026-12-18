@@ -2,6 +2,7 @@ package services
 
 import (
 	"bbs-go/internal/models"
+	"fmt"
 	"github.com/mlogclub/simple/common/dates"
 	"gorm.io/gorm"
 	"testing"
@@ -89,5 +90,31 @@ func TestSMSReplacement(t *testing.T) {
 	}
 	if _, err := SmsCodeService.Verify("new", "654321"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSMSPhoneLimits(t *testing.T) {
+	db := smsFixture(t, 60000)
+	now := dates.NowTimestamp()
+	for i := range 10 {
+		row := models.SmsCode{SmsId: fmt.Sprint(i), Phone: "123", CreateTime: now - 61000, Status: 1, FailedAttempts: 1}
+		if err := db.Create(&row).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	if allowSMS("123", false) || !allowSMS("456", true) {
+		t.Fatal("failure limit not isolated by phone")
+	}
+	if err := db.Model(&models.SmsCode{}).Where("phone = ?", "123").Update("create_time", now-700000).Error; err != nil {
+		t.Fatal(err)
+	}
+	if !allowSMS("123", false) || allowSMS("123", true) {
+		t.Fatal("daily send limit or failure reset incorrect")
+	}
+	if err := db.Create(&models.SmsCode{SmsId: "recent", Phone: "456", CreateTime: now}).Error; err != nil {
+		t.Fatal(err)
+	}
+	if allowSMS("456", true) || !allowSMS("456", false) {
+		t.Fatal("cooldown should only block resends")
 	}
 }

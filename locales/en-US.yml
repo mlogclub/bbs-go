@@ -152,6 +152,7 @@ check_in:
   already_checked_in: "You have already checked in today"
 
 sms:
+  rate_limit: "Too many requests. Please try again later."
   code_invalid: "Invalid verification code"
 
 settings:
