@@ -101,7 +101,7 @@ func (s *smsCodeService) SendSms(phone string) (string, error) {
 }
 
 func (s *smsCodeService) Verify(smsId, code string) (string, error) {
-	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0", smsId))
+	smsCode := s.FindOne(sqls.NewCnd().Where("sms_id = ? and status = 0 and expire_at > ?", smsId, dates.NowTimestamp()))
 	if smsCode == nil {
 		return "", errors.New(locales.Get("sms.code_invalid"))
 	}
