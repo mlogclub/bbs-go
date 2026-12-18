@@ -104,15 +104,20 @@ func (s *smsCodeService) SendSms(phone string) (string, error) {
 		return "", err
 	}
 
-	s.Create(&models.SmsCode{
-		SmsId:      smsId,
-		Phone:      phone,
-		Code:       code,
-		ExpireAt:   dates.NowTimestamp() + 60000,
-		Status:     0,
-		CreateTime: dates.NowTimestamp(),
-	})
+	now := dates.NowTimestamp()
+	if err := saveSMSCode(&models.SmsCode{SmsId: smsId, Phone: phone, Code: code, ExpireAt: now + 60000, CreateTime: now}); err != nil {
+		return "", err
+	}
 	return smsId, nil
+}
+
+func saveSMSCode(code *models.SmsCode) error {
+	return sqls.DB().Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.SmsCode{}).Where("phone = ? AND status = 0", code.Phone).UpdateColumn("status", 1).Error; err != nil {
+			return err
+		}
+		return tx.Create(code).Error
+	})
 }
 
 const maxSMSFailures = 5

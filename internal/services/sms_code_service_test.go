@@ -69,3 +69,25 @@ func TestSMSCodeFormat(t *testing.T) {
 		}
 	}
 }
+
+func TestSMSReplacement(t *testing.T) {
+	db := smsFixture(t, 60000)
+	next := models.SmsCode{SmsId: "id", Phone: "123", Code: "654321", ExpireAt: dates.NowTimestamp() + 60000}
+	if saveSMSCode(&next) == nil {
+		t.Fatal("duplicate ID should fail")
+	}
+	var active int64
+	if err := db.Model(&models.SmsCode{}).Where("status = 0").Count(&active).Error; err != nil || active != 1 {
+		t.Fatal("failed replacement did not roll back")
+	}
+	next.SmsId = "new"
+	if err := saveSMSCode(&next); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := SmsCodeService.Verify("id", "123456"); err == nil {
+		t.Fatal("old code accepted")
+	}
+	if _, err := SmsCodeService.Verify("new", "654321"); err != nil {
+		t.Fatal(err)
+	}
+}
