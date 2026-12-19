@@ -258,8 +258,8 @@ function ReportProcessDialog({
 
 function ReportTargetPreview({ target }: { target: Record<string, unknown> }) {
   const title = target.title || target.nickname || target.username
+  const html = target.contentType === "html" ? target.content : undefined
   const content = target.content || target.description || target.summary
-  const contentType = String(target.contentType || "")
   const meta = [
     target.username ? `@${String(target.username)}` : "",
     target.userId ? `userId: ${String(target.userId)}` : "",
@@ -274,9 +274,9 @@ function ReportTargetPreview({ target }: { target: Record<string, unknown> }) {
         <div className="text-xs text-muted-foreground">{meta.join(" · ")}</div>
       ) : null}
       {content ? (
-        contentType === "html" ? (
+        html ? (
           <HtmlImagePreview
-            html={String(content)}
+            html={String(html)}
             className="bbs-content max-w-none break-words [&_img]:cursor-zoom-in"
           />
         ) : (
