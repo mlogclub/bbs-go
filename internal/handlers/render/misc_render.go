@@ -27,7 +27,8 @@ import (
 	"bbs-go/internal/services"
 )
 
-func xssProtection(htmlContent string) string {
+// SanitizeUserHTML applies the shared policy for rendering user-generated HTML.
+func SanitizeUserHTML(htmlContent string) string {
 	ugcProtection := bluemonday.UGCPolicy() // 用户生成内容模式
 	ugcProtection.AllowAttrs("class").OnElements("code")
 	ugcProtection.AllowAttrs("start").OnElements("ol", "ul", "li")
@@ -45,7 +46,7 @@ func handleTopicHtmlContent(htmlContent string) (string, []resp.TopicTocItem) {
 }
 
 func handleHtmlContentWithToc(htmlContent string, buildToc bool) (string, []resp.TopicTocItem) {
-	htmlContent = xssProtection(htmlContent)
+	htmlContent = SanitizeUserHTML(htmlContent)
 	doc, err := goquery.NewDocumentFromReader(strings.NewReader(htmlContent))
 	if err != nil {
 		return htmlContent, nil

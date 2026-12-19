@@ -1,7 +1,9 @@
 package admin
 
 import (
+	"bbs-go/internal/handlers/render"
 	"bbs-go/internal/models"
+	"bbs-go/internal/models/constants"
 	"bbs-go/internal/pkg/common"
 	"bbs-go/internal/pkg/errs"
 	"bbs-go/internal/pkg/idcodec"
@@ -124,8 +126,7 @@ func buildUserReportTarget(report *models.UserReport) map[string]interface{} {
 	case "topic":
 		if topic := services.TopicService.Get(report.DataId); topic != nil {
 			target["title"] = topic.Title
-			target["content"] = topic.Content
-			target["contentType"] = topic.ContentType
+			setUserReportTargetContent(target, topic.Content, topic.ContentType)
 			target["userId"] = topic.UserId
 			target["status"] = topic.Status
 			target["url"] = "/topic/" + idcodec.Encode(topic.Id)
@@ -135,8 +136,7 @@ func buildUserReportTarget(report *models.UserReport) map[string]interface{} {
 		if article := services.ArticleService.Get(report.DataId); article != nil {
 			target["title"] = article.Title
 			target["summary"] = article.Summary
-			target["content"] = article.Content
-			target["contentType"] = article.ContentType
+			setUserReportTargetContent(target, article.Content, article.ContentType)
 			target["userId"] = article.UserId
 			target["status"] = article.Status
 			target["url"] = "/article/" + strconv.FormatInt(article.Id, 10)
@@ -144,8 +144,7 @@ func buildUserReportTarget(report *models.UserReport) map[string]interface{} {
 		}
 	case "comment":
 		if comment := services.CommentService.Get(report.DataId); comment != nil {
-			target["content"] = comment.Content
-			target["contentType"] = comment.ContentType
+			setUserReportTargetContent(target, comment.Content, comment.ContentType)
 			target["userId"] = comment.UserId
 			target["entityType"] = comment.EntityType
 			target["entityId"] = comment.EntityId
@@ -168,6 +167,14 @@ func buildUserReportTarget(report *models.UserReport) map[string]interface{} {
 
 	target["missing"] = true
 	return target
+}
+
+func setUserReportTargetContent(target map[string]interface{}, content string, contentType constants.ContentType) {
+	if contentType == constants.ContentTypeHtml {
+		content = render.SanitizeUserHTML(content)
+	}
+	target["content"] = content
+	target["contentType"] = contentType
 }
 
 func UserReportUpdate(ctx *gin.Context) {
