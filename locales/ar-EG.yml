@@ -192,7 +192,7 @@ install:
   already_installed: "النظام مثبّت بالفعل ولا حاجة لإعادة التثبيت"
 
 upload:
-  image_too_large: "يجب ألا يزيد حجم الصورة على %d MB"
+  image_too_large: "يجب ألا يزيد حجم الصورة على %d ميغابايت"
 
 attachment:
   not_found: "المرفق غير موجود أو غير متاح"
@@ -203,7 +203,7 @@ attachment:
   file_missing: "الملف غير موجود"
   download_deduct: "تنزيل مرفق"
   disabled: "رفع المرفقات معطّل"
-  too_large: "يجب ألا يزيد حجم المرفق الواحد على %d MB"
+  too_large: "يجب ألا يزيد حجم المرفق الواحد على %d ميغابايت"
   too_many: "الحد الأقصى لعدد المرفقات في الموضوع: %d"
 
 message:

@@ -1416,7 +1416,7 @@ const arEG = {
         attachment: {
           label: "المرفقات (اختياري)",
           limitHint:
-            "الحد الأقصى لعدد المرفقات: {maxCount}، ولحجم كل مرفق: {maxSizeMB} MB",
+            "الحد الأقصى لعدد المرفقات: {maxCount}، ولحجم كل مرفق: {maxSizeMB} ميغابايت",
           scorePlaceholder: "نقاط التنزيل",
           add: "إضافة مرفق",
           remove: "إزالة",
