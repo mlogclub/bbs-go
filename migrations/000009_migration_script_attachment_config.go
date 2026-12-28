@@ -42,7 +42,7 @@ func migrate_attachment_config() error {
 }
 
 func attachmentConfigMetaByLanguage() (name, description string) {
-	if config.Instance.Language == config.LanguageEnUS {
+	if config.Instance.Language == config.LanguageEnUS || config.Instance.Language == config.LanguageArEG {
 		return "Attachment Config", "Topic attachment upload settings (enable, allowed types, max size, max count per topic)"
 	}
 	return "附件配置", "帖子附件上传设置（是否开启、允许类型、单文件大小、每帖最多数量）"

@@ -171,26 +171,27 @@ func seedForLanguage() seedData {
 	if !lang.IsValid() {
 		lang = config.DefaultLanguage
 	}
-	if lang == config.LanguageEnUS {
+	if lang == config.LanguageEnUS || lang == config.LanguageArEG {
+		text := englishSeedText(lang)
 		return seedData{
 			Roles: []roleSeed{
-				{ID: 1, Type: constants.RoleTypeSystem, Name: "Owner", Code: constants.RoleOwner, SortNo: 0, Remark: "Owner with highest privileges", Status: constants.StatusOk},
+				{ID: 1, Type: constants.RoleTypeSystem, Name: text("Owner", "المالك"), Code: constants.RoleOwner, SortNo: 0, Remark: text("Owner with highest privileges", "المالك وله أعلى الصلاحيات"), Status: constants.StatusOk},
 			},
 			Categories: []categorySeed{
-				{ID: 1, Name: "Default", Description: "", Logo: "", SortNo: 0, Status: constants.StatusOk},
+				{ID: 1, Name: text("Default", "عام"), Description: "", Logo: "", SortNo: 0, Status: constants.StatusOk},
 			},
 			SysConfigs: []sysConfigSeed{
-				{Key: constants.SysConfigSiteTitle, Value: "BBS-GO Demo Site", Name: "Site Title", Description: "Site Title"},
-				{Key: constants.SysConfigSiteDescription, Value: "BBS-GO, an open source community system based on Go language", Name: "Site Description", Description: "Site Description"},
-				{Key: constants.SysConfigBaseURL, Value: "/", Name: "Site URL", Description: "Site URL"},
-				{Key: constants.SysConfigSiteKeywords, Value: []string{"bbs-go"}, Name: "Site Keywords", Description: "Site Keywords"},
+				{Key: constants.SysConfigSiteTitle, Value: text("BBS-GO Demo Site", "موقع BBS-GO التجريبي"), Name: text("Site Title", "عنوان الموقع"), Description: text("Site Title", "عنوان الموقع")},
+				{Key: constants.SysConfigSiteDescription, Value: text("BBS-GO, an open source community system based on Go language", "BBS-GO، نظام مجتمعات مفتوح المصدر مبني بلغة Go"), Name: text("Site Description", "وصف الموقع"), Description: text("Site Description", "وصف الموقع")},
+				{Key: constants.SysConfigBaseURL, Value: "/", Name: text("Site URL", "رابط الموقع"), Description: text("Site URL", "رابط الموقع")},
+				{Key: constants.SysConfigSiteKeywords, Value: []string{"bbs-go"}, Name: text("Site Keywords", "الكلمات المفتاحية للموقع"), Description: text("Site Keywords", "الكلمات المفتاحية للموقع")},
 				{Key: constants.SysConfigSiteNavs, Value: []map[string]string{
-					{"title": "Topics", "url": "/topics"},
-					{"title": "Articles", "url": "/articles"},
+					{"title": text("Topics", "المواضيع"), "url": "/topics"},
+					{"title": text("Articles", "المقالات"), "url": "/articles"},
 					// {"title": "Tasks", "url": "/tasks"},
-				}, Name: "Site Navigation", Description: "Site Navigation"},
-				{Key: constants.SysConfigDefaultCategoryId, Value: "1", Name: "Default Category", Description: "Default Category"},
-				{Key: constants.SysConfigTokenExpireDays, Value: "365", Name: "User Login Validity Period (Days)", Description: "User Login Validity Period (Days)"},
+				}, Name: text("Site Navigation", "قائمة التنقل"), Description: text("Site Navigation", "قائمة التنقل")},
+				{Key: constants.SysConfigDefaultCategoryId, Value: "1", Name: text("Default Category", "التصنيف الافتراضي"), Description: text("Default Category", "التصنيف الافتراضي")},
+				{Key: constants.SysConfigTokenExpireDays, Value: "365", Name: text("User Login Validity Period (Days)", "مدة صلاحية تسجيل الدخول (بالأيام)"), Description: text("User Login Validity Period (Days)", "مدة صلاحية تسجيل الدخول (بالأيام)")},
 				{Key: constants.SysConfigUrlRedirect, Value: "false"},
 				{Key: constants.SysConfigEnableHideContent, Value: "false"},
 				{Key: constants.SysConfigSiteLogo, Value: "/res/images/logo.png"},
@@ -253,4 +254,12 @@ func chineseSeedText(lang config.Language) func(simplified, traditional string) 
 		return func(_, traditional string) string { return traditional }
 	}
 	return func(simplified, _ string) string { return simplified }
+}
+
+// englishSeedText selects English or Arabic defaults while preserving the shared seed values.
+func englishSeedText(lang config.Language) func(english, arabic string) string {
+	if lang == config.LanguageArEG {
+		return func(_, arabic string) string { return arabic }
+	}
+	return func(english, _ string) string { return english }
 }

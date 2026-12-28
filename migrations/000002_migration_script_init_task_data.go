@@ -180,11 +180,11 @@ func taskSeedForLanguage() taskSystemSeed {
 	if !lang.IsValid() {
 		lang = config.DefaultLanguage
 	}
-	if lang == config.LanguageEnUS {
+	if lang == config.LanguageEnUS || lang == config.LanguageArEG {
 		return taskSystemSeed{
-			Levels: defaultLevelsEn(),
-			Badges: defaultBadgesEn(),
-			Tasks:  defaultTasksEn(),
+			Levels: defaultLevelsEn(lang),
+			Badges: defaultBadgesEn(lang),
+			Tasks:  defaultTasksEn(lang),
 		}
 	}
 	return taskSystemSeed{
@@ -213,28 +213,29 @@ func validateLevelSeeds(levels []levelSeed) error {
 	return nil
 }
 
-func defaultLevelsEn() []levelSeed {
+func defaultLevelsEn(lang config.Language) []levelSeed {
+	text := englishSeedText(lang)
 	return []levelSeed{
-		{Level: 1, NeedExp: 0, Title: "Level 1", Status: constants.StatusOk},
-		{Level: 2, NeedExp: 60, Title: "Level 2", Status: constants.StatusOk},
-		{Level: 3, NeedExp: 150, Title: "Level 3", Status: constants.StatusOk},
-		{Level: 4, NeedExp: 300, Title: "Level 4", Status: constants.StatusOk},
-		{Level: 5, NeedExp: 500, Title: "Level 5", Status: constants.StatusOk},
-		{Level: 6, NeedExp: 750, Title: "Level 6", Status: constants.StatusOk},
-		{Level: 7, NeedExp: 1050, Title: "Level 7", Status: constants.StatusOk},
-		{Level: 8, NeedExp: 1400, Title: "Level 8", Status: constants.StatusOk},
-		{Level: 9, NeedExp: 1800, Title: "Level 9", Status: constants.StatusOk},
-		{Level: 10, NeedExp: 2250, Title: "Level 10", Status: constants.StatusOk},
-		{Level: 11, NeedExp: 2750, Title: "Level 11", Status: constants.StatusOk},
-		{Level: 12, NeedExp: 3300, Title: "Level 12", Status: constants.StatusOk},
-		{Level: 13, NeedExp: 3900, Title: "Level 13", Status: constants.StatusOk},
-		{Level: 14, NeedExp: 4550, Title: "Level 14", Status: constants.StatusOk},
-		{Level: 15, NeedExp: 5250, Title: "Level 15", Status: constants.StatusOk},
-		{Level: 16, NeedExp: 6000, Title: "Level 16", Status: constants.StatusOk},
-		{Level: 17, NeedExp: 6800, Title: "Level 17", Status: constants.StatusOk},
-		{Level: 18, NeedExp: 7650, Title: "Level 18", Status: constants.StatusOk},
-		{Level: 19, NeedExp: 8550, Title: "Level 19", Status: constants.StatusOk},
-		{Level: 20, NeedExp: 9500, Title: "Level 20", Status: constants.StatusOk},
+		{Level: 1, NeedExp: 0, Title: text("Level 1", "المستوى 1"), Status: constants.StatusOk},
+		{Level: 2, NeedExp: 60, Title: text("Level 2", "المستوى 2"), Status: constants.StatusOk},
+		{Level: 3, NeedExp: 150, Title: text("Level 3", "المستوى 3"), Status: constants.StatusOk},
+		{Level: 4, NeedExp: 300, Title: text("Level 4", "المستوى 4"), Status: constants.StatusOk},
+		{Level: 5, NeedExp: 500, Title: text("Level 5", "المستوى 5"), Status: constants.StatusOk},
+		{Level: 6, NeedExp: 750, Title: text("Level 6", "المستوى 6"), Status: constants.StatusOk},
+		{Level: 7, NeedExp: 1050, Title: text("Level 7", "المستوى 7"), Status: constants.StatusOk},
+		{Level: 8, NeedExp: 1400, Title: text("Level 8", "المستوى 8"), Status: constants.StatusOk},
+		{Level: 9, NeedExp: 1800, Title: text("Level 9", "المستوى 9"), Status: constants.StatusOk},
+		{Level: 10, NeedExp: 2250, Title: text("Level 10", "المستوى 10"), Status: constants.StatusOk},
+		{Level: 11, NeedExp: 2750, Title: text("Level 11", "المستوى 11"), Status: constants.StatusOk},
+		{Level: 12, NeedExp: 3300, Title: text("Level 12", "المستوى 12"), Status: constants.StatusOk},
+		{Level: 13, NeedExp: 3900, Title: text("Level 13", "المستوى 13"), Status: constants.StatusOk},
+		{Level: 14, NeedExp: 4550, Title: text("Level 14", "المستوى 14"), Status: constants.StatusOk},
+		{Level: 15, NeedExp: 5250, Title: text("Level 15", "المستوى 15"), Status: constants.StatusOk},
+		{Level: 16, NeedExp: 6000, Title: text("Level 16", "المستوى 16"), Status: constants.StatusOk},
+		{Level: 17, NeedExp: 6800, Title: text("Level 17", "المستوى 17"), Status: constants.StatusOk},
+		{Level: 18, NeedExp: 7650, Title: text("Level 18", "المستوى 18"), Status: constants.StatusOk},
+		{Level: 19, NeedExp: 8550, Title: text("Level 19", "المستوى 19"), Status: constants.StatusOk},
+		{Level: 20, NeedExp: 9500, Title: text("Level 20", "المستوى 20"), Status: constants.StatusOk},
 	}
 }
 
@@ -264,16 +265,17 @@ func defaultLevelsZh(lang config.Language) []levelSeed {
 	}
 }
 
-func defaultBadgesEn() []badgeSeed {
+func defaultBadgesEn(lang config.Language) []badgeSeed {
+	text := englishSeedText(lang)
 	return []badgeSeed{
-		{Name: string(constants.BadgeNameNewcomer), Title: "Newcomer", Description: "First check-in completed", Icon: badgeIconNewcomer, SortNo: 10, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameFirstPost), Title: "First Post", Description: "Created the first post", Icon: badgeIconFirstPost, SortNo: 20, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameFirstComment), Title: "First Comment", Description: "Created the first comment", Icon: badgeIconFirstComment, SortNo: 30, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameAuthor), Title: "Author", Description: "Created 10 posts", Icon: badgeIconAuthor, SortNo: 40, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameHelper), Title: "Helper", Description: "Created 50 comments", Icon: badgeIconHelper, SortNo: 50, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameStreak7), Title: "7-day Streak", Description: "Checked in for 7 days", Icon: badgeIconStreak7, SortNo: 60, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameStreak30), Title: "30-day Streak", Description: "Checked in for 30 days", Icon: badgeIconStreak30, SortNo: 70, Status: constants.StatusOk},
-		{Name: string(constants.BadgeNameVeteran), Title: "Veteran", Description: "Reached level 10", Icon: badgeIconVeteran, SortNo: 80, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameNewcomer), Title: text("Newcomer", "عضو جديد"), Description: text("First check-in completed", "أتم أول تسجيل حضور"), Icon: badgeIconNewcomer, SortNo: 10, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameFirstPost), Title: text("First Post", "أول موضوع"), Description: text("Created the first post", "نشر أول موضوع"), Icon: badgeIconFirstPost, SortNo: 20, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameFirstComment), Title: text("First Comment", "أول تعليق"), Description: text("Created the first comment", "كتب أول تعليق"), Icon: badgeIconFirstComment, SortNo: 30, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameAuthor), Title: text("Author", "كاتب"), Description: text("Created 10 posts", "نشر 10 مواضيع"), Icon: badgeIconAuthor, SortNo: 40, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameHelper), Title: text("Helper", "متعاون"), Description: text("Created 50 comments", "كتب 50 تعليقًا"), Icon: badgeIconHelper, SortNo: 50, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameStreak7), Title: text("7-day Streak", "حضور 7 أيام"), Description: text("Checked in for 7 days", "سجّل الحضور 7 أيام"), Icon: badgeIconStreak7, SortNo: 60, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameStreak30), Title: text("30-day Streak", "حضور 30 يومًا"), Description: text("Checked in for 30 days", "سجّل الحضور 30 يومًا"), Icon: badgeIconStreak30, SortNo: 70, Status: constants.StatusOk},
+		{Name: string(constants.BadgeNameVeteran), Title: text("Veteran", "عضو مخضرم"), Description: text("Reached level 10", "وصل إلى المستوى 10"), Icon: badgeIconVeteran, SortNo: 80, Status: constants.StatusOk},
 	}
 }
 
@@ -291,33 +293,34 @@ func defaultBadgesZh(lang config.Language) []badgeSeed {
 	}
 }
 
-func defaultTasksEn() []taskConfigSeed {
+func defaultTasksEn(lang config.Language) []taskConfigSeed {
+	text := englishSeedText(lang)
 	return []taskConfigSeed{
 		// newbie (one-time)
-		{GroupName: constants.TaskGroupNewbie, Title: "First check-in", Description: "Sign in for the first time to get started and earn your Newcomer badge. A small step that kicks off your journey here.", EventType: "checkin", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 10, Exp: 20, Badge: string(constants.BadgeNameNewcomer), SortNo: 10, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupNewbie, Title: "First post", Description: "Share your first topic with the community. Your voice matters—unlock the First Post badge and let others see what you have to say.", EventType: "topic.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 20, Exp: 40, Badge: string(constants.BadgeNameFirstPost), SortNo: 20, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupNewbie, Title: "First comment", Description: "Leave your first comment on a post. Join the conversation and connect with other members—rewards include the First Comment badge.", EventType: "comment.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 10, Exp: 25, Badge: string(constants.BadgeNameFirstComment), SortNo: 30, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupNewbie, Title: "Follow 1 user", Description: "Follow someone you find interesting. You'll see their posts in your feed and stay in the loop with the community.", EventType: "follow.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 5, Exp: 10, SortNo: 40, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupNewbie, Title: "Favorite 1 item", Description: "Save a post or topic to your favorites. Build your personal collection and revisit great content anytime.", EventType: "favorite.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 5, Exp: 10, SortNo: 50, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupNewbie, Title: text("First check-in", "أول تسجيل حضور"), Description: text("Sign in for the first time to get started and earn your Newcomer badge. A small step that kicks off your journey here.", "سجّل حضورك لأول مرة واحصل على شارة «عضو جديد». خطوة صغيرة تبدأ بها رحلتك هنا."), EventType: "checkin", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 10, Exp: 20, Badge: string(constants.BadgeNameNewcomer), SortNo: 10, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupNewbie, Title: text("First post", "أول موضوع"), Description: text("Share your first topic with the community. Your voice matters—unlock the First Post badge and let others see what you have to say.", "انشر أول موضوع لك في المجتمع. رأيك مهم، وستحصل على شارة «أول موضوع»."), EventType: "topic.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 20, Exp: 40, Badge: string(constants.BadgeNameFirstPost), SortNo: 20, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupNewbie, Title: text("First comment", "أول تعليق"), Description: text("Leave your first comment on a post. Join the conversation and connect with other members—rewards include the First Comment badge.", "اكتب أول تعليق لك وشارك في النقاش وتعرّف إلى الأعضاء، وستحصل على شارة «أول تعليق»."), EventType: "comment.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 10, Exp: 25, Badge: string(constants.BadgeNameFirstComment), SortNo: 30, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupNewbie, Title: text("Follow 1 user", "متابعة مستخدم واحد"), Description: text("Follow someone you find interesting. You'll see their posts in your feed and stay in the loop with the community.", "تابع مستخدمًا يهمك محتواه لتظهر مشاركاته في صفحة المتابَعة."), EventType: "follow.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 5, Exp: 10, SortNo: 40, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupNewbie, Title: text("Favorite 1 item", "إضافة عنصر واحد إلى المفضلة"), Description: text("Save a post or topic to your favorites. Build your personal collection and revisit great content anytime.", "أضف موضوعًا أو مقالًا إلى المفضلة لتعود إليه في أي وقت."), EventType: "favorite.create", EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 5, Exp: 10, SortNo: 50, Status: constants.StatusOk},
 
 		// daily
-		{GroupName: constants.TaskGroupDaily, Title: "Daily login", Description: "Log in to the site today. A quick visit keeps you connected and earns you daily rewards.", EventType: "user.login", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 2, Exp: 5, SortNo: 110, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Daily check-in", Description: "Complete today's check-in to build your streak. Consistency pays off with extra points and experience.", EventType: "checkin", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 5, Exp: 10, SortNo: 120, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Create 1 post", Description: "Publish one new topic today. Share a question, an idea, or a find—every post enriches the community.", EventType: "topic.create", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 8, Exp: 15, SortNo: 130, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Comment 3 times", Description: "Leave at least 3 comments on posts today. Your feedback and discussion keep the community lively.", EventType: "comment.create", EventCount: 3, MaxFinishCount: 1, Period: 1, Score: 6, Exp: 12, SortNo: 140, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Like 10 times", Description: "Give 10 likes to posts or comments you enjoy today. A simple way to show appreciation and support creators.", EventType: "like.create", EventCount: 10, MaxFinishCount: 1, Period: 1, Score: 4, Exp: 8, SortNo: 150, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Favorite 2 items", Description: "Add 2 posts or topics to your favorites today. Curate your reading list and never lose track of good content.", EventType: "favorite.create", EventCount: 2, MaxFinishCount: 1, Period: 1, Score: 3, Exp: 6, SortNo: 160, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Follow 1 user", Description: "Follow one new user today. Expand your feed and discover more voices that match your interests.", EventType: "follow.create", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 2, Exp: 4, SortNo: 170, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupDaily, Title: "Comment 10 times", Description: "Leave 10 comments today. Active participants earn bonus rewards—dive into discussions and share your thoughts.", EventType: "comment.create", EventCount: 10, MaxFinishCount: 1, Period: 1, Score: 10, Exp: 20, SortNo: 180, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Daily login", "تسجيل الدخول اليومي"), Description: text("Log in to the site today. A quick visit keeps you connected and earns you daily rewards.", "سجّل الدخول إلى الموقع اليوم لتحصل على المكافأة اليومية."), EventType: "user.login", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 2, Exp: 5, SortNo: 110, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Daily check-in", "تسجيل الحضور اليومي"), Description: text("Complete today's check-in to build your streak. Consistency pays off with extra points and experience.", "سجّل حضور اليوم وحافظ على أيامك المتتالية لتحصل على مزيد من النقاط والخبرة."), EventType: "checkin", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 5, Exp: 10, SortNo: 120, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Create 1 post", "نشر موضوع واحد"), Description: text("Publish one new topic today. Share a question, an idea, or a find—every post enriches the community.", "انشر موضوعًا جديدًا اليوم: سؤالًا أو فكرة أو شيئًا مفيدًا. كل موضوع يثري المجتمع."), EventType: "topic.create", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 8, Exp: 15, SortNo: 130, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Comment 3 times", "كتابة 3 تعليقات"), Description: text("Leave at least 3 comments on posts today. Your feedback and discussion keep the community lively.", "اكتب 3 تعليقات على الأقل اليوم. مشاركتك في النقاش تبقي المجتمع نشطًا."), EventType: "comment.create", EventCount: 3, MaxFinishCount: 1, Period: 1, Score: 6, Exp: 12, SortNo: 140, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Like 10 times", "تسجيل 10 إعجابات"), Description: text("Give 10 likes to posts or comments you enjoy today. A simple way to show appreciation and support creators.", "سجّل إعجابك بعشر مشاركات أو تعليقات اليوم تقديرًا لأصحابها."), EventType: "like.create", EventCount: 10, MaxFinishCount: 1, Period: 1, Score: 4, Exp: 8, SortNo: 150, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Favorite 2 items", "إضافة عنصرين إلى المفضلة"), Description: text("Add 2 posts or topics to your favorites today. Curate your reading list and never lose track of good content.", "أضف موضوعين أو مقالين إلى المفضلة اليوم ورتّب قائمة قراءتك."), EventType: "favorite.create", EventCount: 2, MaxFinishCount: 1, Period: 1, Score: 3, Exp: 6, SortNo: 160, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Follow 1 user", "متابعة مستخدم واحد"), Description: text("Follow one new user today. Expand your feed and discover more voices that match your interests.", "تابع مستخدمًا جديدًا اليوم واكتشف محتوى يناسب اهتماماتك."), EventType: "follow.create", EventCount: 1, MaxFinishCount: 1, Period: 1, Score: 2, Exp: 4, SortNo: 170, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupDaily, Title: text("Comment 10 times", "كتابة 10 تعليقات"), Description: text("Leave 10 comments today. Active participants earn bonus rewards—dive into discussions and share your thoughts.", "اكتب 10 تعليقات اليوم. المشاركون النشطون يحصلون على مكافآت إضافية."), EventType: "comment.create", EventCount: 10, MaxFinishCount: 1, Period: 1, Score: 10, Exp: 20, SortNo: 180, Status: constants.StatusOk},
 
 		// achievement (one-time)
-		{GroupName: constants.TaskGroupAchievement, Title: "10 posts", Description: "Publish 10 topics in total. Reach this milestone to earn the Author badge and be recognized as an active contributor.", EventType: "topic.create", EventCount: 10, MaxFinishCount: 1, Period: 0, Score: 50, Exp: 120, Badge: string(constants.BadgeNameAuthor), SortNo: 210, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "50 comments", Description: "Reach 50 total comments. Your engagement helps the community thrive—unlock the Helper badge as a thank you.", EventType: "comment.create", EventCount: 50, MaxFinishCount: 1, Period: 0, Score: 50, Exp: 120, Badge: string(constants.BadgeNameHelper), SortNo: 220, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "7 check-ins", Description: "Complete 7 check-ins in total. Build a week-long habit and earn the 7-day Streak badge for your dedication.", EventType: "checkin", EventCount: 7, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, Badge: string(constants.BadgeNameStreak7), SortNo: 230, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "30 check-ins", Description: "Complete 30 check-ins in total. A month of consistency earns the 30-day Streak badge and substantial rewards.", EventType: "checkin", EventCount: 30, MaxFinishCount: 1, Period: 0, Score: 120, Exp: 300, Badge: string(constants.BadgeNameStreak30), SortNo: 240, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "100 likes", Description: "Give 100 likes in total. Spread positivity across the community and get rewarded for supporting others' work.", EventType: "like.create", EventCount: 100, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, SortNo: 250, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "Follow 20 users", Description: "Follow 20 users in total. Grow your network and fill your feed with diverse, interesting content.", EventType: "follow.create", EventCount: 20, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, SortNo: 260, Status: constants.StatusOk},
-		{GroupName: constants.TaskGroupAchievement, Title: "Reach level 10", Description: "Reach level 10 to earn the Veteran badge and mark your steady growth in the community.", EventType: constants.TaskEventTypeLevel10, EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 80, Exp: 200, Badge: string(constants.BadgeNameVeteran), SortNo: 270, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("10 posts", "10 مواضيع"), Description: text("Publish 10 topics in total. Reach this milestone to earn the Author badge and be recognized as an active contributor.", "انشر 10 مواضيع إجمالًا لتحصل على شارة «كاتب» تقديرًا لمساهماتك."), EventType: "topic.create", EventCount: 10, MaxFinishCount: 1, Period: 0, Score: 50, Exp: 120, Badge: string(constants.BadgeNameAuthor), SortNo: 210, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("50 comments", "50 تعليقًا"), Description: text("Reach 50 total comments. Your engagement helps the community thrive—unlock the Helper badge as a thank you.", "اكتب 50 تعليقًا إجمالًا لتحصل على شارة «متعاون» شكرًا على تفاعلك."), EventType: "comment.create", EventCount: 50, MaxFinishCount: 1, Period: 0, Score: 50, Exp: 120, Badge: string(constants.BadgeNameHelper), SortNo: 220, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("7 check-ins", "تسجيل الحضور 7 مرات"), Description: text("Complete 7 check-ins in total. Build a week-long habit and earn the 7-day Streak badge for your dedication.", "سجّل حضورك 7 مرات إجمالًا لتحصل على شارة «حضور 7 أيام»."), EventType: "checkin", EventCount: 7, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, Badge: string(constants.BadgeNameStreak7), SortNo: 230, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("30 check-ins", "تسجيل الحضور 30 مرة"), Description: text("Complete 30 check-ins in total. A month of consistency earns the 30-day Streak badge and substantial rewards.", "سجّل حضورك 30 مرة إجمالًا لتحصل على شارة «حضور 30 يومًا» ومكافأة كبيرة."), EventType: "checkin", EventCount: 30, MaxFinishCount: 1, Period: 0, Score: 120, Exp: 300, Badge: string(constants.BadgeNameStreak30), SortNo: 240, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("100 likes", "100 إعجاب"), Description: text("Give 100 likes in total. Spread positivity across the community and get rewarded for supporting others' work.", "سجّل 100 إعجاب إجمالًا وادعم مشاركات الآخرين لتحصل على المكافأة."), EventType: "like.create", EventCount: 100, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, SortNo: 250, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("Follow 20 users", "متابعة 20 مستخدمًا"), Description: text("Follow 20 users in total. Grow your network and fill your feed with diverse, interesting content.", "تابع 20 مستخدمًا إجمالًا لتصلك مشاركات أكثر تنوعًا."), EventType: "follow.create", EventCount: 20, MaxFinishCount: 1, Period: 0, Score: 30, Exp: 80, SortNo: 260, Status: constants.StatusOk},
+		{GroupName: constants.TaskGroupAchievement, Title: text("Reach level 10", "الوصول إلى المستوى 10"), Description: text("Reach level 10 to earn the Veteran badge and mark your steady growth in the community.", "صل إلى المستوى 10 لتحصل على شارة «عضو مخضرم» دليلًا على تقدمك في المجتمع."), EventType: constants.TaskEventTypeLevel10, EventCount: 1, MaxFinishCount: 1, Period: 0, Score: 80, Exp: 200, Badge: string(constants.BadgeNameVeteran), SortNo: 270, Status: constants.StatusOk},
 	}
 }
 

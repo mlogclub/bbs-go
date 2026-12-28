@@ -4,6 +4,7 @@ import (
 	"bbs-go/internal/models"
 	"bbs-go/internal/models/constants"
 	"bbs-go/internal/permissions"
+	"bbs-go/internal/pkg/config"
 	"bbs-go/internal/repositories"
 	"testing"
 
@@ -230,5 +231,23 @@ func TestPermissionService_CanForbiddenUserAllowsPermanentPermission(t *testing.
 	}
 	if PermissionService.CanForbiddenUser(user, 7) {
 		t.Fatalf("expected permanent forbidden permission alone to reject temporary ban")
+	}
+}
+
+func TestPermissionService_SyncDefinitionsUsesArabicNames(t *testing.T) {
+	setupPermissionServiceTestDB(t)
+	previous := config.Instance
+	t.Cleanup(func() { config.Instance = previous })
+	config.Instance = &config.Config{Language: config.LanguageArEG}
+
+	if err := PermissionService.SyncDefinitions(); err != nil {
+		t.Fatalf("sync definitions: %v", err)
+	}
+	permission := repositories.PermissionRepository.Take(sqls.DB(), "code = ?", permissions.PermissionLinkDelete.Code)
+	if permission == nil {
+		t.Fatal("permission was not synced")
+	}
+	if permission.Name != permissions.PermissionLinkDelete.NameAr {
+		t.Fatalf("expected Arabic name %q, got %q", permissions.PermissionLinkDelete.NameAr, permission.Name)
 	}
 }
