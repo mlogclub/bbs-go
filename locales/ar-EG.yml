@@ -1,0 +1,257 @@
+common:
+  not_found: "غير موجود"
+topic:
+  category:
+    latest: "أحدث المواضيع"
+    recommend: "المميّزة"
+    follow: "المتابَعة"
+    has_children: "يحتوي هذا التصنيف على تصنيفات فرعية. احذفها أولًا"
+    child_type_must_match_parent: "يجب أن يطابق نوع التصنيف الفرعي نوع التصنيف الأب"
+  under_review: "المحتوى قيد المراجعة"
+  no_permission: "ليست لديك صلاحية لتنفيذ هذا الإجراء"
+  type_not_supported: "نوع الموضوع الحالي لا يدعم التعديل"
+  category_type_mismatch: "التصنيف المحدد لا يدعم هذا النوع من المواضيع"
+  title_required: "العنوان مطلوب"
+  title_too_long: "يجب ألا يزيد العنوان على 128 حرفًا"
+  content_required: "المحتوى مطلوب"
+  category_required: "اختر تصنيفًا"
+  category_not_found: "التصنيف غير موجود"
+  topic_not_found: "الموضوع غير موجود"
+  updates_disabled: "المنشورات القصيرة غير مفعّلة"
+  discussions_disabled: "النقاشات غير مفعّلة"
+  qa_disabled: "الأسئلة والأجوبة غير مفعّلة"
+  shared_image: "مشاركة صورة"
+  bounty_invalid: "لا يمكن أن تكون نقاط المكافأة سالبة"
+  insufficient_score: "النقاط غير كافية لتحديد المكافأة"
+  bounty_deduct: "مكافأة سؤال"
+  bounty_reward: "مكافأة الإجابة المعتمدة"
+  bounty_refund: "استرداد مكافأة سؤال"
+  qa_bounty_disabled: "مكافأة الأسئلة غير مفعّلة"
+  bounty_required: "نقاط المكافأة مطلوبة للأسئلة"
+  bounty_out_of_range: "نقاط المكافأة خارج النطاق المسموح به"
+  bounty_out_of_range_range: "يجب أن تكون نقاط المكافأة بين %d و%d"
+  bounty_out_of_range_min: "الحد الأدنى لنقاط المكافأة: %d"
+  bounty_out_of_range_max: "الحد الأقصى لنقاط المكافأة: %d"
+
+user:
+  anonymous: "مجهول %d"
+  default_description: "لا توجد نبذة بعد"
+  forbidden_nickname: "مستخدم مكتوم"
+  blacklist: "مستخدم محظور"
+  not_found: "المستخدم غير موجود"
+  no_permission: "ليست لديك صلاحية لتنفيذ هذا الإجراء"
+  forbidden_time_invalid: "مدة الكتم غير صالحة"
+  nickname_required: "الاسم المستعار مطلوب"
+  nickname_length_invalid: "يجب أن يكون عدد أحرف الاسم المستعار بين %d و%d"
+  gender_error: "بيانات الجنس غير صالحة"
+  homepage_error: "رابط الموقع الشخصي غير صالح"
+  avatar_empty: "الصورة الرمزية مطلوبة"
+  upload_image_required: "ارفع صورة"
+  email_verified: "تم تأكيد البريد الإلكتروني مسبقًا"
+  email_required: "البريد الإلكتروني مطلوب"
+  email_invalid: "صيغة البريد الإلكتروني غير صالحة"
+  email_occupied: "البريد الإلكتروني %s مستخدم بالفعل"
+  email_suffix_not_supported: "لاحقة البريد الإلكتروني غير مدعومة: %s"
+  username_required: "اسم المستخدم مطلوب"
+  username_invalid: "يجب أن يكون طول اسم المستخدم من 5 إلى 12 حرفًا، وألا يحتوي إلا على الأحرف الإنجليزية والأرقام والشرطة السفلية والواصلة، وأن يبدأ بحرف إنجليزي"
+  username_email_required: "اسم المستخدم أو البريد الإلكتروني مطلوب"
+  username_occupied: "اسم المستخدم %s مستخدم بالفعل"
+  username_already_set: "تم تعيين اسم المستخدم مسبقًا ولا يمكن تغييره"
+  password_required: "كلمة المرور مطلوبة"
+  password_invalid: "يجب ألا تقل كلمة المرور عن 6 أحرف"
+  password_too_long: "يجب ألا تزيد كلمة المرور على 128 حرفًا"
+  password_mismatch: "كلمتا المرور غير متطابقتين"
+  login_rate_limited: "محاولات تسجيل الدخول كثيرة جدًا. حاول مرة أخرى لاحقًا."
+  password_login_failed: "اسم المستخدم أو كلمة المرور غير صحيحة"
+  url_invalid: "الرابط غير صالح"
+  email_verify_title: "تأكيد بريدك الإلكتروني - %s"
+  email_verify_content: "يُرجى تأكيد بريدك الإلكتروني في %s. مهلة التأكيد بالساعات: %d. رابط التأكيد: %s"
+  email_verify_link: "تأكيد البريد الإلكتروني"
+  email_verify_expired: "انتهت صلاحية رسالة التأكيد"
+  email_verify_illegal: "طلب التأكيد غير صالح"
+  password_reset_title: "إعادة تعيين كلمة المرور - %s"
+  password_reset_content: "طلبت إعادة تعيين كلمة المرور في %s. المهلة بالساعات: %d. رابط إعادة التعيين: %s"
+  password_reset_link: "إعادة تعيين كلمة المرور"
+  password_reset_expired: "انتهت صلاحية رابط إعادة تعيين كلمة المرور"
+  password_reset_illegal: "طلب إعادة تعيين كلمة المرور غير صالح"
+  password_already_set: "تم تعيين كلمة المرور مسبقًا. استخدم صفحة تغيير كلمة المرور."
+  password_not_set: "لم تعيّن كلمة مرور بعد. عيّن كلمة مرور أولًا."
+  old_password_invalid: "كلمة المرور الحالية غير صحيحة"
+
+errors:
+  not_login: "سجّل الدخول أولًا"
+  no_permission: "ليست لديك صلاحية لتنفيذ هذا الإجراء"
+  captcha_error: "رمز التحقق غير صحيح"
+  forbidden: "الحساب مكتوم"
+  user_disabled: "الحساب معطّل"
+  user_not_found_or_disabled: "المستخدم غير موجود أو معطّل"
+  email_not_verified: "أكّد بريدك الإلكتروني أولًا"
+  in_observation: "حسابك ما زال في فترة المراقبة. الثواني المتبقية: %d"
+  too_fast: "أنت تنشر بسرعة كبيرة. انتظر قليلًا ثم حاول مرة أخرى"
+
+auth:
+  password_login_disabled: "تسجيل الدخول وإنشاء الحساب بكلمة المرور معطّلان"
+  phone_required: "رقم الهاتف مطلوب"
+  sms_login_disabled: "تسجيل الدخول عبر الرسائل النصية معطّل"
+  login_data_error: "بيانات تسجيل الدخول غير صالحة أو منتهية الصلاحية. سجّل الدخول مرة أخرى"
+  weixin_login_disabled: "تسجيل الدخول عبر WeChat معطّل"
+  google_login_disabled: "تسجيل الدخول عبر Google معطّل"
+  github_login_disabled: "تسجيل الدخول عبر GitHub معطّل"
+  state_required: "معامل state مفقود"
+  bind_data_error: "بيانات الربط غير صالحة أو منتهية الصلاحية. أعد الربط"
+  invalid_bind_request: "طلب الربط غير صالح"
+  credential_required: "معامل credential مفقود"
+  wechat_already_bound: "هذا المستخدم مرتبط بحساب WeChat بالفعل: %s"
+  wechat_bound_to_other: "حساب WeChat هذا مرتبط بمستخدم آخر"
+  github_already_bound: "هذا المستخدم مرتبط بحساب GitHub بالفعل: %s"
+  github_bound_to_other: "حساب GitHub هذا مرتبط بمستخدم آخر"
+  google_already_bound: "هذا المستخدم مرتبط بحساب Google بالفعل: %s"
+  google_bound_to_other: "حساب Google هذا مرتبط بمستخدم آخر"
+  google_default_nickname: "مستخدم Google"
+  github_default_nickname: "مستخدم GitHub"
+
+article:
+  not_found: "المقال غير موجود"
+  no_tags: "لا يحتوي المقال على وسوم"
+  under_review: "المقال قيد المراجعة"
+  no_permission: "ليست لديك صلاحية لتنفيذ هذا الإجراء"
+  disabled: "المقالات غير مفعّلة"
+  title_required: "العنوان مطلوب"
+  content_required: "المحتوى مطلوب"
+
+vote:
+  title_required: "عنوان التصويت مطلوب"
+  title_too_long: "يجب ألا يزيد عنوان التصويت على 128 حرفًا"
+  option_min: "يلزم خياران على الأقل للتصويت"
+  option_max: "يمكنك إضافة 20 خيارًا كحد أقصى"
+  option_required: "نص خيار التصويت مطلوب"
+  option_too_long: "يجب ألا يزيد نص خيار التصويت على 256 حرفًا"
+  expired_at_future: "يجب أن يكون وقت انتهاء التصويت في المستقبل"
+  multiple_num_required: "يجب أن يكون الحد الأقصى للاختيارات أكبر من 0"
+  multiple_num_too_large: "يجب ألا يزيد الحد الأقصى للاختيارات على عدد الخيارات"
+  type_not_supported: "نوع التصويت غير مدعوم"
+  vote_id_required: "معرّف التصويت مطلوب"
+  select_option_required: "اختر أحد خيارات التصويت"
+  option_invalid: "خيار التصويت غير صالح"
+  not_found: "التصويت غير موجود"
+  expired: "انتهى التصويت"
+  already_voted: "لقد شاركت في التصويت بالفعل"
+  option_not_found: "خيار التصويت غير موجود"
+  single_only_one: "يمكنك اختيار خيار واحد فقط في هذا التصويت"
+  multiple_over_limit: "اخترت عددًا أكبر من المسموح"
+
+comment:
+  invalid_params: "معاملات الطلب غير صالحة"
+  content_required: "نص التعليق مطلوب"
+
+favorite:
+  article_not_found: "المقال المراد إضافته إلى المفضلة غير موجود"
+  topic_not_found: "الموضوع المراد إضافته إلى المفضلة غير موجود"
+
+check_in:
+  already_checked_in: "لقد سجّلت حضورك اليوم بالفعل"
+
+sms:
+  rate_limit: "الطلبات كثيرة جدًا. حاول مرة أخرى لاحقًا."
+  code_invalid: "رمز التحقق غير صالح"
+
+settings:
+  invalid_format: "صيغة الإعدادات غير صالحة"
+
+admin:
+  user_id_required: "userId مطلوب"
+  content_type_required: "تنسيق المحتوى مطلوب"
+  role_code_exists: "رمز الدور موجود بالفعل"
+  system_role_edit_forbidden: "لا يمكن تعديل أدوار النظام"
+  system_role_delete_forbidden: "لا يمكن حذف أدوار النظام"
+  role_in_use_delete_forbidden: "لا يمكن حذف الأدوار المعيّنة لمستخدمين"
+  delete_ids_required: "اختر السجلات المراد حذفها"
+  entity_not_found: "السجل غير موجود"
+  tag_name_exists: "الوسم «%s» موجود بالفعل"
+  tag_name_required: "اسم الوسم مطلوب"
+  tag_empty: "الوسم مطلوب"
+
+points:
+  must_be_positive: "يجب أن تكون النقاط موجبة"
+  cannot_be_zero: "لا يمكن أن تكون النقاط صفرًا"
+
+xp:
+  cannot_be_zero: "لا يمكن أن تكون الخبرة صفرًا"
+
+install:
+  invalid_language: "اللغة غير مدعومة"
+  welcome_title: "مرحبًا بك في مجتمع BBS-GO"
+  welcome_content: |-
+    مرحبًا بك في **BBS-GO**!
+
+    منصة مجتمعية خفيفة وعالية الأداء وقابلة للتوسعة.
+
+    يمكنك إنشاء المواضيع والتعليق والإعجاب وكسب النقاط عبر نظام المهام.
+
+    ابدأ بنشر أول موضوع لك.
+  already_installed: "النظام مثبّت بالفعل ولا حاجة لإعادة التثبيت"
+
+upload:
+  image_too_large: "يجب ألا يزيد حجم الصورة على %d MB"
+
+attachment:
+  not_found: "المرفق غير موجود أو غير متاح"
+  insufficient_score: "النقاط غير كافية للتنزيل"
+  no_permission: "ليست لديك صلاحية للوصول إلى هذا المرفق"
+  already_bound: "المرفق مرتبط بموضوع آخر بالفعل"
+  ext_not_allowed: "نوع الملف غير مسموح به"
+  file_missing: "الملف غير موجود"
+  download_deduct: "تنزيل مرفق"
+  disabled: "رفع المرفقات معطّل"
+  too_large: "يجب ألا يزيد حجم المرفق الواحد على %d MB"
+  too_many: "الحد الأقصى لعدد المرفقات في الموضوع: %d"
+
+message:
+  system_nickname: "النظام"
+  topic_recommend_msg_title: "تم تمييز موضوعك"
+  topic_delete_msg_title: "تم حذف موضوعك"
+  topic_favorite_msg_title: "تمت إضافة موضوعك إلى المفضلة"
+  topic_like_msg_title: "أعجب أحدهم بموضوعك"
+  user_level_up_msg_title: "الارتقاء إلى مستوى جديد"
+  user_level_up_msg_content: "تهانينا! وصلت إلى المستوى %d"
+  user_badge_grant_msg_title: "شارة جديدة"
+  user_badge_grant_msg_content: "تهانينا! حصلت على الشارة: %s"
+  user_badge_default_name: "شارة جديدة"
+  qa_answer_accepted_msg_title: "تم اعتماد إجابتك كأفضل إجابة"
+  qa_answer_accepted_msg_title_with_bounty: "اختيرت إجابتك أفضل إجابة، النقاط: +%d"
+  comment_topic_reply_msg_title: "ردّ أحدهم على موضوعك"
+  comment_article_reply_msg_title: "ردّ أحدهم على مقالك"
+  comment_reply_msg_title: "ردّ أحدهم على تعليقك"
+
+email:
+  new_message: "إشعار"
+  topic_comment: "تعليق على موضوع"
+  comment_reply: "رد"
+  topic_like: "إعجاب"
+  topic_favorite: "إضافة موضوع إلى المفضلة"
+  topic_recommend: "تمييز موضوع"
+  topic_delete: "حذف موضوع"
+  article_comment: "تعليق على مقال"
+  user_level_up: "الارتقاء إلى مستوى جديد"
+  user_badge_grant: "شارة جديدة"
+  qa_answer_accepted: "تم اعتماد إجابتك كأفضل إجابة"
+  qa_answer_accepted_with_bounty: "اختيرت إجابتك أفضل إجابة، النقاط: +%d"
+  view_details: "عرض التفاصيل"
+
+task:
+  group:
+    newbie: "البداية"
+    daily: "المهام اليومية"
+    achievement: "رحلة الإنجازات"
+
+task_event_type:
+  user.login: "تسجيل الدخول اليومي"
+  checkin: "تسجيل الحضور"
+  topic.create: "إنشاء موضوع"
+  qa.question.publish: "نشر سؤال"
+  qa.answer.accept: "إجابة معتمدة"
+  comment.create: "إنشاء تعليق"
+  follow.create: "متابعة مستخدم"
+  favorite.create: "إضافة إلى المفضلة"
+  like.create: "إعجاب"
+  level.10: "الوصول إلى المستوى 10"
