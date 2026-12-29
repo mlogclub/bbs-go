@@ -63,6 +63,7 @@ export function MarkdownEditor({
     callback(urls)
   }
 
+  // md-editor-rt has no Arabic and falls back to zh-CN for unknown languages.
   return (
     <MdEditor
       modelValue={value}
@@ -71,7 +72,7 @@ export function MarkdownEditor({
       style={{ height }}
       placeholder={placeholder}
       preview
-      language={locale}
+      language={locale === "ar-EG" ? "en-US" : locale}
       footers={[]}
       onChange={onChange}
       onUploadImg={uploadImg}

@@ -29,13 +29,14 @@ const (
 	LanguageZhCN Language = "zh-CN"
 	LanguageZhTW Language = "zh-TW"
 	LanguageEnUS Language = "en-US"
+	LanguageArEG Language = "ar-EG"
 
 	DefaultLanguage = LanguageEnUS
 )
 
 func (l Language) IsValid() bool {
 	switch l {
-	case LanguageZhCN, LanguageZhTW, LanguageEnUS:
+	case LanguageZhCN, LanguageZhTW, LanguageEnUS, LanguageArEG:
 		return true
 	}
 	return false

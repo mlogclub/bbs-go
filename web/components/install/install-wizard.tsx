@@ -419,6 +419,7 @@ export function InstallWizard({
                       ["en-US", t("pages.install.language.english")],
                       ["zh-CN", t("pages.install.language.chinese")],
                       ["zh-TW", "繁體中文"],
+                      ["ar-EG", "العربية"],
                     ] as Array<[Locale, string]>
                   ).map(([value, label]) => (
                     <button

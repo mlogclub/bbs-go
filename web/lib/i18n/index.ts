@@ -4,6 +4,7 @@ import { initReactI18next } from "react-i18next"
 import enUS from "./messages/en-US"
 import zhCN from "./messages/zh-CN"
 import zhTW from "./messages/zh-TW"
+import arEG from "./messages/ar-EG"
 
 export type Locale = keyof typeof messages
 export type TFunction = (key: string, params?: Record<string, string | number>) => string
@@ -12,6 +13,7 @@ export const messages = {
   "en-US": enUS,
   "zh-CN": zhCN,
   "zh-TW": zhTW,
+  "ar-EG": arEG,
 } as const
 
 export const supportedLocales = Object.keys(messages) as Locale[]
@@ -20,6 +22,7 @@ const resources = {
   "en-US": { translation: enUS },
   "zh-CN": { translation: zhCN },
   "zh-TW": { translation: zhTW },
+  "ar-EG": { translation: arEG },
 }
 
 const i18nextOptions = {
@@ -40,7 +43,9 @@ const i18nextOptions = {
 } as const
 
 export function normalizeLocale(value: unknown): Locale {
-  return value === "zh-CN" || value === "zh-TW" ? value : "en-US"
+  return value === "zh-CN" || value === "zh-TW" || value === "ar-EG"
+    ? value
+    : "en-US"
 }
 
 export function createI18nextInstance(locale: Locale = "en-US"): I18nextInstance {

@@ -67,7 +67,7 @@ func isEmptySmtpConfigValue(value string) bool {
 }
 
 func smtpConfigMetaByLanguage() (name, description string) {
-	if config.Instance.Language == config.LanguageEnUS {
+	if config.Instance.Language == config.LanguageEnUS || config.Instance.Language == config.LanguageArEG {
 		return "SMTP Config", "SMTP Config"
 	}
 	return "SMTP配置", "SMTP配置"

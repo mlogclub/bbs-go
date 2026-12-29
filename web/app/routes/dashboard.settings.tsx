@@ -236,6 +236,7 @@ function createLocalizedText(value?: unknown): LocalizedText {
     "zh-CN": "",
     "zh-TW": "",
     "en-US": "",
+    "ar-EG": "",
     ...Object.fromEntries(
       Object.entries(source).filter(
         (entry): entry is [string, string] => typeof entry[1] === "string"
@@ -2507,6 +2508,14 @@ function PageSettings({
               onChange={(event) => updateAbout("en-US", event.target.value)}
             />
           </Field>
+          <Field label={s("page.arEGContent")} wide>
+            <Textarea
+              className="min-h-52 w-full"
+              value={about["ar-EG"]}
+              placeholder={s("page.placeholder.aboutContent")}
+              onChange={(event) => updateAbout("ar-EG", event.target.value)}
+            />
+          </Field>
         </CardContent>
       </Card>
 
@@ -2582,6 +2591,17 @@ function PageSettings({
                       onChange={(event) =>
                         updateFooter(index, {
                           text: { ...item.text, "en-US": event.target.value },
+                        })
+                      }
+                    />
+                  </Field>
+                  <Field label={s("page.arEGText")}>
+                    <Input
+                      value={item.text["ar-EG"]}
+                      placeholder={s("page.placeholder.linkText")}
+                      onChange={(event) =>
+                        updateFooter(index, {
+                          text: { ...item.text, "ar-EG": event.target.value },
                         })
                       }
                     />

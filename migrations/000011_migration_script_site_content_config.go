@@ -107,14 +107,14 @@ func defaultFooterLinks() []dto.FooterLink {
 }
 
 func aboutPageConfigMetaByLanguage() (name, description string) {
-	if config.Instance.Language == config.LanguageEnUS {
+	if config.Instance.Language == config.LanguageEnUS || config.Instance.Language == config.LanguageArEG {
 		return "About Page Config", "Configurable about page content with i18n text"
 	}
 	return "关于页配置", "可配置的关于页内容，支持中英文文本"
 }
 
 func footerLinksMetaByLanguage() (name, description string) {
-	if config.Instance.Language == config.LanguageEnUS {
+	if config.Instance.Language == config.LanguageEnUS || config.Instance.Language == config.LanguageArEG {
 		return "Footer Links", "Footer links and filing information configuration"
 	}
 	return "底部链接", "底部链接与备案信息等配置"

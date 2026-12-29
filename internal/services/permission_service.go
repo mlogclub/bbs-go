@@ -69,6 +69,8 @@ func (s *permissionService) syncDefinitions(db *gorm.DB) error {
 			name = seed.NameEn
 		case config.LanguageZhTW:
 			name = seed.NameZhTW
+		case config.LanguageArEG:
+			name = seed.NameAr
 		}
 
 		permission := repositories.PermissionRepository.Take(db, "code = ?", seed.Code)
